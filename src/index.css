@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.antique-parchment-container {
+  /* Brighter parchment */
+  background-color: #eee0d0;
+
+  background-image:
+    url("https://www.transparenttextures.com/patterns/parchment.png"),
+    url("https://www.transparenttextures.com/patterns/rough-cloth.png"),
+    linear-gradient(
+      90deg,
+      rgba(145, 114, 82, 0.015) 0%,
+      transparent 50%,
+      rgba(145, 114, 82, 0.01) 100%
+    );
+
+  background-repeat: repeat, repeat, no-repeat;
+  background-blend-mode: multiply;
+
+  position: relative;
+}
+
+.antique-parchment-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(
+      circle at center,
+      transparent 52%,
+      rgba(90, 62, 38, 0.12) 90%,
+      rgba(250, 246, 242, 0.25) 100%
+    ),
+    radial-gradient(
+      circle at 20% 30%,
+      rgba(228, 204, 182, 0.04) 0%,
+      transparent 60%
+    );
+
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+@layer utilities {
+
+  /* The active button layer mask setup */
+  .mask-sprite-layer {
+    background-color: #856d56;
+    /* Splash Fill Color */
+    color: #ffffff;
+    -webkit-mask: url("https://raw.githubusercontent.com/robin-dela/css-mask-animation/master/img/nature-sprite.png");
+    mask: url("https://raw.githubusercontent.com/robin-dela/css-mask-animation/master/img/nature-sprite.png");
+    -webkit-mask-size: 2300% 100%;
+    mask-size: 2300% 100%;
+
+    /* Play backward by default to hide it */
+    animation: spriteUnsplash 0.7s steps(22) forwards;
+  }
+
+  /* When the wrapper group is hovered, play splash forward */
+  .group:hover .mask-sprite-layer {
+    animation: spriteSplash 0.7s steps(22) forwards;
+  }
+
+  @keyframes spriteSplash {
+    from {
+      -webkit-mask-position: 0 0;
+      mask-position: 0 0;
+    }
+
+    to {
+      -webkit-mask-position: 100% 0;
+      mask-position: 100% 0;
+    }
+  }
+
+  @keyframes spriteUnsplash {
+    from {
+      -webkit-mask-position: 100% 0;
+      mask-position: 100% 0;
+    }
+
+    to {
+      -webkit-mask-position: 0 0;
+      mask-position: 0 0;
+    }
+  }
+}
+
+@layer utilities {
+
+  /* Mask 2 (Urban Sprite Blueprint) */
+  .mask-urban-layer {
+    background-color: #856d56;
+    /* Your gold splash fill color */
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+
+    /* Cross-browser mask hooks */
+    -webkit-mask-image: url("https://raw.githubusercontent.com/robin-dela/css-mask-animation/master/img/urban-sprite.png");
+    mask-image: url("https://raw.githubusercontent.com/robin-dela/css-mask-animation/master/img/urban-sprite.png");
+
+    /* 29 frames means size must span exactly 2900% width of the element */
+    -webkit-mask-size: 2900% 100%;
+    mask-size: 2900% 100%;
+    -webkit-mask-position: 0% 0%;
+    mask-position: 0% 0%;
+
+    /* Smooth reversal animation on mouse exit */
+    animation: urbanUnsplash 0.6s steps(28) forwards;
+  }
+
+  /* Target state on parent group hover */
+  .group\/btn:hover .mask-urban-layer {
+    animation: urbanSplash 0.6s steps(28) forwards;
+  }
+
+  @keyframes urbanSplash {
+    from {
+      -webkit-mask-position: 0% 0%;
+      mask-position: 0% 0%;
+    }
+
+    to {
+      -webkit-mask-position: 100% 0%;
+      mask-position: 100% 0%;
+    }
+  }
+
+  @keyframes urbanUnsplash {
+    from {
+      -webkit-mask-position: 100% 0%;
+      mask-position: 100% 0%;
+    }
+
+    to {
+      -webkit-mask-position: 0% 0%;
+      mask-position: 0% 0%;
+    }
+  }
+}
